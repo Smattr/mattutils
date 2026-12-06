@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# ask a robot to explain something
+
+if [ $# -eq 0 ]; then
+  printf 'usage: %s topic\n' "$0" >&2
+  exit 1
+fi
+
+echo asking “explain "$@"”
+
+if command -v codex; then
+  echo explain "$@" | ai exec
+  exit ${PIPESTATUS[1]}
+fi
+
+if command -v claude; then
+  echo "$@" | ai -p explain
+  exit ${PIPESTATUS[1]}
+fi
+
+if command -v opencode; then
+  exec ai run explain "$@"
+fi
+
+printf 'no AI tool found\n' >&2
+exit 1

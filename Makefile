@@ -32,6 +32,7 @@ default: \
   ${HOME}/bin/c \
   ${HOME}/bin/cub.py \
   ${HOME}/bin/dif \
+  ${HOME}/bin/eli5 \
   ${HOME}/bin/find-broken.sh \
   ${HOME}/bin/fwdmail.py \
   ${HOME}/bin/generate-passwd \
