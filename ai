@@ -10,7 +10,7 @@ if command -v codex; then
   #   overwrite this with the defaults, including upgrading Codex
   exec codex \
     --no-alt-screen \
-    -c 'model="gpt-6.2-astra"' \
+    -c 'model="gpt-6.3-astra"' \
     -c 'model_reasoning_effort="ultra"' \
     -c 'plan_mode_reasoning_effort="ultra"' \
     "$@"
