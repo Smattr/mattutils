@@ -37,6 +37,7 @@ add_library(libute
   src/int128_put.c
   src/path_getcwd.c
   src/path_is_absolute.c
+  src/path_readlink.c
   src/set_bitset_contains_.c
   src/set_bitset_free_.c
   src/set_bitset_insert_.c
