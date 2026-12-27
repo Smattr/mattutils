@@ -15,11 +15,11 @@ if [ $# -gt 0 ]; then
 fi
 
 # if we have Clink’s Vim wrapper, preference that
-if command -v clink-vim; then
+if command -v clink-vim &>/dev/null; then
   exec clink-vim ${argv0} ${argv1} "$@"
 fi
 
-if command -v vim; then
+if command -v vim &>/dev/null; then
   exec vim ${argv0} ${argv1} "$@"
 fi
 
