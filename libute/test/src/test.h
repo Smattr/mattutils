@@ -217,3 +217,10 @@ typedef thrd_t thread_t;
 
 /// create a dynamic string which will be freed on exit
 __attribute__((format(printf, 1, 2))) char *aprintf(const char *fmt, ...);
+
+////////////////////////////////////////////////////////////////////////////////
+/// file system helpers                                                      ///
+////////////////////////////////////////////////////////////////////////////////
+
+/// create a unique path, which will be attempted to be removed on exit
+char *mkpath(void);

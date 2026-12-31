@@ -7,6 +7,7 @@ add_executable(test
   src/aprintf.c
   src/cleanup.c
   src/main.c
+  src/mkpath.c
   src/test-asp-mt.c
   src/test-asp-self-store-aba.c
   src/test-asp-st.c
@@ -54,7 +55,7 @@ add_executable(test
   src/test-uint128-xchg-mt.c
 )
 
-# enable `open_memstream`, `vasprintf`
+# enable `mkostemp`, `open_memstream`, `vasprintf`
 target_compile_definitions(test PRIVATE _GNU_SOURCE)
 
 target_link_libraries(test PRIVATE libute)
