@@ -29,6 +29,7 @@ add_executable(test
   src/test-int128-xchg.c
   src/test-int128-xchg-mt.c
   src/test-is-integral.c
+  src/test-path-readlink.c
   src/test-print-int128-max.c
   src/test-print-int128-min.c
   src/test-print-int128-small.c
@@ -57,6 +58,9 @@ add_executable(test
 
 # enable `mkostemp`, `open_memstream`, `vasprintf`
 target_compile_definitions(test PRIVATE _GNU_SOURCE)
+
+# enable POSIX 2008 for `symlink`
+target_compile_definitions(libute PRIVATE _POSIX_C_SOURCE=200809L)
 
 target_link_libraries(test PRIVATE libute)
 
