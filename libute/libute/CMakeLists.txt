@@ -67,6 +67,9 @@ add_library(libute
   src/putb.c
 )
 
+# enable POSIX 2008 for `readlink`
+target_compile_definitions(libute PRIVATE _POSIX_C_SOURCE=200809L)
+
 if(APPLE)
   target_compile_options(libute PRIVATE -fno-common)
 endif()
