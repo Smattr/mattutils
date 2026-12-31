@@ -7,8 +7,10 @@
 /// All content in this file is in the public domain. Use it any way you wish.
 
 #include <errno.h>
-#include <stdbool.h>
+#include <fcntl.h>
+#include <limits.h>
 #include <stdlib.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #include <ute/path.h>
 
@@ -23,37 +25,44 @@ int path_readlink(const char *path, char **resolved) {
   *resolved = NULL;
   int rc = 0;
   char *out = NULL;
-  size_t size = 512;
 
-  while (true) {
-
-    // expand target buffer
-    size *= 2;
-    {
-      char *const r = (char *)realloc(out, size);
-      if (r == NULL) {
-        rc = ENOMEM;
-        goto done;
-      }
-      out = r;
-    }
-
-    // attempt to resolve
-    {
-      const ssize_t written = readlink(path, out, size - 1);
-      if (written < 0) {
-        rc = errno;
-        goto done;
-      }
-      if ((size_t)written < size) {
-        // success
-        out[written] = '\0';
-        break;
-      }
+retry:;
+  struct stat st;
+  {
+    const int r = lstat(path, &st);
+    if (r < 0) {
+      rc = errno;
+      goto done;
     }
   }
 
+  // quoting Linux’s `readlinkat` man page, “Some magic symlinks under (for
+  // example) /proc and /sys report 'st_size' as zero. In that case, take
+  // PATH_MAX as a "good enough" estimate.”
+  const size_t size = st.st_size == 0 ? PATH_MAX : (st.st_size + 1);
+
+  out = (char *)malloc(size);
+  if (out == NULL) {
+    rc = ENOMEM;
+    goto done;
+  }
+
+  const ssize_t written = readlink(path, out, size);
+  if (written < 0) {
+    rc = errno;
+    goto done;
+  }
+
+  // if the write was truncated and we had a realistic estimate of the required
+  // bytes, we lost a race with someone changing the target
+  if ((size_t)written == size && st.st_size > 0) {
+    free(out);
+    out = NULL;
+    goto retry;
+  }
+
   // success
+  out[written] = '\0';
   *resolved = out;
   out = NULL;
 
