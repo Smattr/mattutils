@@ -4,6 +4,7 @@
 ## All content in this file is in the public domain. Use it any way you wish.
 
 add_executable(test
+  src/aprintf.c
   src/cleanup.c
   src/main.c
   src/test-asp-mt.c
@@ -53,7 +54,7 @@ add_executable(test
   src/test-uint128-xchg-mt.c
 )
 
-# enable `open_memstream`
+# enable `open_memstream`, `vasprintf`
 target_compile_definitions(test PRIVATE _GNU_SOURCE)
 
 target_link_libraries(test PRIVATE libute)

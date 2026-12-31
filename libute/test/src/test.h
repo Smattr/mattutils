@@ -210,3 +210,10 @@ typedef thrd_t thread_t;
 /// return type of thread entry point
 #define THREAD_RET int
 #endif
+
+////////////////////////////////////////////////////////////////////////////////
+/// string helpers                                                           ///
+////////////////////////////////////////////////////////////////////////////////
+
+/// create a dynamic string which will be freed on exit
+__attribute__((format(printf, 1, 2))) char *aprintf(const char *fmt, ...);
