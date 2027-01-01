@@ -19,7 +19,7 @@ typedef struct {
 
 /// construct a unique value based on thread ID
 static unsigned char make_char_val(int thread_id, int i) {
-  return (thread_id << 4) | i;
+  return (unsigned char)((thread_id << 4) | i);
 }
 
 static THREAD_RET char_entry(void *arg) {
@@ -124,7 +124,7 @@ typedef struct {
 
 /// construct a unique value based on thread ID
 static unsigned short make_short_val(int thread_id, int i) {
-  return (thread_id << 8) | i;
+  return (unsigned short)((thread_id << 8) | i);
 }
 
 static THREAD_RET short_entry(void *arg) {
@@ -332,7 +332,7 @@ typedef struct {
 
 /// construct a unique value based on thread ID
 static unsigned long make_long_val(int thread_id, int i) {
-  return (thread_id << 8) | i;
+  return (unsigned long)((thread_id << 8) | i);
 }
 
 static THREAD_RET long_entry(void *arg) {
