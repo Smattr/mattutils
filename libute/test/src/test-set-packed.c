@@ -8,6 +8,7 @@
 /// All content in this file is in the public domain. Use it any way you wish.
 
 #include "test.h"
+#include <stddef.h>
 #include <stdint.h>
 #include <ute/set.h>
 
@@ -22,7 +23,7 @@ TEST("packed struct set, int") {
   for (char i = 0; i < 10; ++i) {
     const int r = SET_INSERT(&xs, ((struct foo){.x = i, .y = i}));
     ASSERT_EQ(r, 0);
-    ASSERT_EQ(SET_SIZE(&xs), i + 1u);
+    ASSERT_EQ(SET_SIZE(&xs), (size_t)i + 1);
   }
 
   SET_FREE(&xs);
@@ -37,9 +38,9 @@ TEST("packed struct set, uint64_t") {
   SET(struct foo) xs = {0};
 
   for (char i = 0; i < 10; ++i) {
-    const int r = SET_INSERT(&xs, ((struct foo){.x = i, .y = i}));
+    const int r = SET_INSERT(&xs, ((struct foo){.x = (uint64_t)i, .y = i}));
     ASSERT_EQ(r, 0);
-    ASSERT_EQ(SET_SIZE(&xs), i + 1u);
+    ASSERT_EQ(SET_SIZE(&xs), (size_t)i + 1);
   }
 
   SET_FREE(&xs);
@@ -55,9 +56,10 @@ TEST("packed struct set, uint128_t") {
   SET(struct foo) xs = {0};
 
   for (char i = 0; i < 10; ++i) {
-    const int r = SET_INSERT(&xs, ((struct foo){.x = i, .y = i}));
+    const int r =
+        SET_INSERT(&xs, ((struct foo){.x = (unsigned __int128)i, .y = i}));
     ASSERT_EQ(r, 0);
-    ASSERT_EQ(SET_SIZE(&xs), i + 1u);
+    ASSERT_EQ(SET_SIZE(&xs), (size_t)i + 1);
   }
 
   SET_FREE(&xs);
