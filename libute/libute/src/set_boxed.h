@@ -115,7 +115,7 @@ static inline dword_t slot_encode(sp_t ptr) {
 
 /// is this set half slot unoccupied?
 static inline bool half_slot_is_free(uintptr_t half_slot) {
-  return (half_slot & ~MIGRATED) == 0;
+  return (half_slot & (uintptr_t)~MIGRATED) == 0;
 }
 
 /// is this set slot unoccupied?
@@ -162,7 +162,7 @@ static inline dword_t slot_moved(dword_t slot) {
 
 /// convert a set half slot to its originating item pointer
 static inline void *half_slot_to_ptr(uintptr_t half_slot) {
-  return (void *)(half_slot & ~(MIGRATED | DELETED));
+  return (void *)(half_slot & (uintptr_t)~(MIGRATED | DELETED));
 }
 
 /// convert a set slot to its originating item pointer

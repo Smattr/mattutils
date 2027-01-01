@@ -131,7 +131,7 @@ static inline uintptr_t value_slot_moved(uintptr_t slot) {
 
 /// convert a value slot to its originating pointer
 static inline void *value_slot_to_ptr(uintptr_t slot) {
-  return (void *)(slot & ~MIGRATED);
+  return (void *)(slot & (uintptr_t)~MIGRATED);
 }
 
 /// is this value slot unoccupied?
