@@ -31,8 +31,8 @@ TEST("putb") {
   } CASES[] = {
       {.data = (int8_t[]){0, 0}, .in_binary = "0000000000000000"},
       {.data = (int8_t[]){1, 0}, .in_binary = "1000000000000000"},
-      {.data = (int8_t[]){0xff, 0}, .in_binary = "1111111100000000"},
-      {.data = (int8_t[]){0x0f, 0xf0}, .in_binary = "1111000000001111"},
+      {.data = (int8_t[]){-1, 0}, .in_binary = "1111111100000000"},
+      {.data = (int8_t[]){0x0f, -16}, .in_binary = "1111000000001111"},
   };
   for (size_t i = 0; i < sizeof(CASES) / sizeof(CASES[0]); ++i) {
     const int r = putb(CASES[i].data, 2, f);
