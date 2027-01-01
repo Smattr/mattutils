@@ -19,7 +19,7 @@ size_t set_inline_size_(set_t_ *set, set_sig_t_ sig) {
   size_t size = 0;
   for (size_t i = 0; i < sizeof(set->raw) / sizeof(set->raw[0]); ++i) {
     const uintptr_t word = word_load(&set->raw[i]);
-    size += __builtin_popcountll(word);
+    size += (size_t)__builtin_popcountll(word);
   }
 
   return size;

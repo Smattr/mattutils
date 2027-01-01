@@ -32,7 +32,7 @@ size_t set_bitset_size_(set_t_ *set, set_sig_t_ sig) {
   size_t size = 0;
   for (size_t i = 0; i < words; ++i) {
     const uintptr_t slot = slot_load(&s[i]);
-    size += __builtin_popcountll(slot);
+    size += (size_t)__builtin_popcountll(slot);
   }
 
   sp_rel(sp);
