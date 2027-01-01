@@ -27,7 +27,7 @@
 /// signed 128-bit CAS with a read-only expected
 TEST("int128 CAS on read-only expected") {
 
-  const size_t page_size = sysconf(_SC_PAGESIZE);
+  const size_t page_size = (size_t)sysconf(_SC_PAGESIZE);
   void *const p = mmap(NULL, page_size, PROT_READ | PROT_WRITE,
                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
   ASSERT_NE(p, MAP_FAILED);
@@ -53,7 +53,7 @@ TEST("int128 CAS on read-only expected") {
 /// unsigned 128-bit CAS with a read-only expected
 TEST("uint128 CAS on read-only expected") {
 
-  const size_t page_size = sysconf(_SC_PAGESIZE);
+  const size_t page_size = (size_t)sysconf(_SC_PAGESIZE);
   void *const p = mmap(NULL, page_size, PROT_READ | PROT_WRITE,
                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
   ASSERT_NE(p, MAP_FAILED);
