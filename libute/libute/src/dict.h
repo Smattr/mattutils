@@ -124,7 +124,7 @@ static inline bool value_slot_is_moved(uintptr_t slot) {
 }
 
 /// derive the equivalent moved representation of a value slot
-static inline dword_t value_slot_moved(uintptr_t slot) {
+static inline uintptr_t value_slot_moved(uintptr_t slot) {
   assert(!value_slot_is_moved(slot));
   return slot | MIGRATED;
 }
