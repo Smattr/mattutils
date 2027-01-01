@@ -39,7 +39,7 @@ retry:;
   // quoting Linux’s `readlinkat` man page, “Some magic symlinks under (for
   // example) /proc and /sys report 'st_size' as zero. In that case, take
   // PATH_MAX as a "good enough" estimate.”
-  const size_t size = st.st_size == 0 ? PATH_MAX : (st.st_size + 1);
+  const size_t size = st.st_size == 0 ? PATH_MAX : ((size_t)st.st_size + 1);
 
   out = (char *)malloc(size);
   if (out == NULL) {
