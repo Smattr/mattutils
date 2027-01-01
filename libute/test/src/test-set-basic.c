@@ -57,12 +57,12 @@ TEST("bool set") {
 TEST("char set") {
   SET(char) chars = {0};
 
-  for (int i = 0; i < 10; ++i) {
+  for (char i = 0; i < 10; ++i) {
     const int r = SET_INSERT(&chars, 'a' + i);
     ASSERT_EQ(r, 0);
     ASSERT_EQ(SET_SIZE(&chars), (size_t)i + 1);
 
-    for (int j = 0; j < 10; ++j) {
+    for (char j = 0; j < 10; ++j) {
       const bool present = SET_CONTAINS(&chars, 'a' + j);
       if (j <= i) {
         ASSERT(present);
@@ -72,12 +72,12 @@ TEST("char set") {
     }
   }
 
-  for (int i = 0; i < 10; ++i) {
+  for (char i = 0; i < 10; ++i) {
     const bool r = SET_REMOVE(&chars, 'a' + i);
     ASSERT(r);
     ASSERT_EQ(SET_SIZE(&chars), 10 - (size_t)i - 1);
 
-    for (int j = 0; j < 10; ++j) {
+    for (char j = 0; j < 10; ++j) {
       const bool present = SET_CONTAINS(&chars, 'a' + j);
       if (j <= i) {
         ASSERT(!present);
