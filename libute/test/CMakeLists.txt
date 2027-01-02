@@ -29,6 +29,7 @@ add_executable(test
   src/test-int128-xchg.c
   src/test-int128-xchg-mt.c
   src/test-is-integral.c
+  src/test-path-exe.c
   src/test-path-readlink.c
   src/test-path-readlink-all.c
   src/test-print-int128-max.c

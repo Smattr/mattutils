@@ -35,6 +35,7 @@ add_library(libute
   src/int128_atomic_store.c
   src/int128_atomic_xchg.c
   src/int128_put.c
+  src/path_exe.c
   src/path_getcwd.c
   src/path_is_absolute.c
   src/path_readlink.c

@@ -168,6 +168,26 @@ void run_cleanups(void);
     }                                                                          \
   } while (0)
 
+#define ASSERT_STRSUFFIX(a, b)                                                 \
+  do {                                                                         \
+    atomic_flag_test_and_set_explicit(&has_assertion_, memory_order_release);  \
+    const char *const a_ = (a);                                                \
+    const char *const b_ = (b);                                                \
+    if (strlen(a_) < strlen(b_) ||                                             \
+        strcmp(a_ + strlen(a_) - strlen(b_), b_) != 0) {                       \
+      flockfile(stderr);                                                       \
+      fprintf(stderr,                                                          \
+              "failed\n    %s:%d: assertion “%s is suffix of %s” failed\n",    \
+              __FILE__, __LINE__, #b, #a);                                     \
+      fprintf(stderr, "      %s = \"%s\"\n", #a, a_);                          \
+      fprintf(stderr, "      %s = \"%s\"\n", #b, b_);                          \
+      fflush(stderr);                                                          \
+      funlockfile(stderr);                                                     \
+      run_cleanups();                                                          \
+      abort();                                                                 \
+    }                                                                          \
+  } while (0)
+
 #define FAIL(...)                                                              \
   do {                                                                         \
     flockfile(stderr);                                                         \
