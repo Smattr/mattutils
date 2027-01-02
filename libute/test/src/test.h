@@ -120,21 +120,21 @@ void run_cleanups(void);
 
 #define ASSERT_NOT_NULL(p)                                                     \
   do {                                                                         \
-    const void *p_ = (p);                                                      \
+    const void *const p_ = (p);                                                \
     ASSERT_(p_, p, !=, (const void *)NULL, NULL);                              \
   } while (0)
 
 #define ASSERT_NULL(p)                                                         \
   do {                                                                         \
-    const void *p_ = (p);                                                      \
+    const void *const p_ = (p);                                                \
     ASSERT_(p_, p, ==, (const void *)NULL, NULL);                              \
   } while (0)
 
 #define ASSERT_STREQ(a, b)                                                     \
   do {                                                                         \
     atomic_flag_test_and_set_explicit(&has_assertion_, memory_order_release);  \
-    const char *a_ = (a);                                                      \
-    const char *b_ = (b);                                                      \
+    const char *const a_ = (a);                                                \
+    const char *const b_ = (b);                                                \
     if (strcmp(a_, b_) != 0) {                                                 \
       flockfile(stderr);                                                       \
       fprintf(stderr,                                                          \
@@ -152,8 +152,8 @@ void run_cleanups(void);
 #define ASSERT_STRNE(a, b)                                                     \
   do {                                                                         \
     atomic_flag_test_and_set_explicit(&has_assertion_, memory_order_release);  \
-    const char *a_ = (a);                                                      \
-    const char *b_ = (b);                                                      \
+    const char *const a_ = (a);                                                \
+    const char *const b_ = (b);                                                \
     if (strcmp(a_, b_) == 0) {                                                 \
       flockfile(stderr);                                                       \
       fprintf(stderr,                                                          \
