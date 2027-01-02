@@ -74,6 +74,7 @@ target_link_libraries(test PRIVATE ${CMAKE_THREAD_LIBS_INIT})
 
 add_custom_target(check
   COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test
+  COMMENT "Running libute test suite"
 )
 
 add_dependencies(check test)
