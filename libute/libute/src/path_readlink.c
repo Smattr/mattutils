@@ -6,6 +6,7 @@
 ///
 /// All content in this file is in the public domain. Use it any way you wish.
 
+#include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
@@ -53,15 +54,23 @@ retry:;
     goto done;
   }
 
-  // if the write was truncated and we had a realistic estimate of the required
-  // bytes, we lost a race with someone changing the target
-  if ((size_t)written == size && st.st_size > 0) {
-    free(out);
-    out = NULL;
-    goto retry;
+  if ((size_t)written == size) {
+    // if the write was truncated and we had a realistic estimate of the
+    // required bytes, we lost a race with someone changing the target
+    if (st.st_size > 0) {
+      free(out);
+      out = NULL;
+      goto retry;
+    }
+
+    // if the path was un-stat-able and we encountered a target longer than
+    // `PATH_MAX`, give up
+    rc = ENAMETOOLONG;
+    goto done;
   }
 
   // success
+  assert((size_t)written < size);
   out[written] = '\0';
   *resolved = out;
   out = NULL;
