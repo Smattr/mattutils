@@ -96,7 +96,7 @@ extern "C" {
 ///
 /// @param set Set to operate on
 /// @param item Item to insert
-/// @param exists [out] If not null, on success this will be set to whether the
+/// @param[out] exists If not null, on success this will be set to whether the
 ///   item already existed in the set before the insertion
 /// @return 0 on success or an errno on failure
 #define SET_INSERT(set, item, ...)                                             \
@@ -240,7 +240,7 @@ typedef struct {
 ///
 /// @param set Set to operate on
 /// @param item Item to insert
-/// @param exists [out] If not null, on success this will be set to whether the
+/// @param[out] exists If not null, on success this will be set to whether the
 ///   item already existed in the set before the insertion
 /// @param sig Signature of the set item type
 /// @return 0 on success or an errno on failure
@@ -282,7 +282,7 @@ void set_boxed_free_(set_t_ *set);
 ///
 /// @param set Set to operate on
 /// @param item Item to insert
-/// @param exists [out] If not null, on success this will be set to whether the
+/// @param[out] exists If not null, on success this will be set to whether the
 ///   item already existed in the set before the insertion
 /// @param sig Signature of the set item type
 /// @return 0 on success or an errno on failure
@@ -324,7 +324,7 @@ void set_unboxed_free_(set_t_ *set);
 ///
 /// @param set Set to operate on
 /// @param item Item to insert
-/// @param exists [out] If not null, on success this will be set to whether the
+/// @param[out] exists If not null, on success this will be set to whether the
 ///   item already existed in the set before the insertion
 /// @param sig Signature of the set item type
 /// @return 0 on success or an errno on failure
@@ -366,7 +366,7 @@ void set_bitset_free_(set_t_ *set);
 ///
 /// @param set Set to operate on
 /// @param item Item to insert
-/// @param exists [out] If not null, on success this will be set to whether the
+/// @param[out] exists If not null, on success this will be set to whether the
 ///   item already existed in the set before the insertion
 /// @param sig Signature of the set item type
 /// @return 0 on success or an errno on failure
