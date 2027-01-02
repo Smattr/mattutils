@@ -1,0 +1,146 @@
+name: Github Actions CI
+permissions: {}
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  freebsd15:
+    name: FreeBSD 15.0, libute
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: vmactions/freebsd-vm@7ca82f79fe3078fecded6d3a2bff094995447bbd
+      with:
+        sync: no
+        release: "15.0"
+        usesh: true
+        run: |
+          set -e
+          set -o pipefail
+          set -u
+          set -x
+          uname -rms
+          pkg install -y cmake git
+          git clone --no-checkout -- ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} wd
+          cd wd
+          git fetch -- origin ${{ github.event.pull_request.head.sha }}
+          git checkout FETCH_HEAD
+          export CFLAGS="-Werror -g"
+          cmake -B build -S libute
+          cmake --build build
+          cmake --build build --target check
+
+  ubuntu2604:
+    name: Ubuntu 26.04, libute
+    runs-on: ubuntu-26.04
+    env:
+      CFLAGS: -Werror -g
+    steps:
+      - run: uname -rms
+      - run: echo "cloning ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+      - run: git clone --no-checkout -- ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} wd
+      - run: >
+          cd wd &&
+          git fetch -- origin ${{ github.event.pull_request.head.sha }} &&
+          git checkout FETCH_HEAD
+      - run: cmake -B build -S wd/libute
+      - run: cmake --build build
+      - run: cmake --build build --target check
+
+  macos26:
+    name: macOS 26 (Tahoe), libute
+    runs-on: macos-26-intel
+    env:
+      CFLAGS: -Werror -g
+    steps:
+      - run: uname -rms
+      - run: echo "cloning ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+      - run: git clone --no-checkout -- ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} wd
+      - run: >
+          cd wd &&
+          git fetch -- origin ${{ github.event.pull_request.head.sha }} &&
+          git checkout FETCH_HEAD
+      - run: cmake -B build -S wd/libute
+      - run: cmake --build build
+      - run: cmake --build build --target check
+
+  macos27_homebrew_aarch64:
+    name: macOS 27 (Golden Gate), libute
+    runs-on: xcode-27
+    env:
+      CFLAGS: -Werror -g
+    steps:
+      - run: uname -rms
+      - run: echo "cloning ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+      - run: git clone --no-checkout -- ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} wd
+      - run: >
+          cd wd &&
+          git fetch -- origin ${{ github.event.pull_request.head.sha }} &&
+          git checkout FETCH_HEAD
+      - run: cmake -B build -S wd/libute
+      - run: cmake --build build
+      - run: cmake --build build --target check
+
+  c_analysis:
+    name: C/C++ analysis
+    runs-on: ubuntu-26.04
+    steps:
+      - run: uname -rms
+      - run: python3 --version
+      - run: clang --version
+      - run: sudo apt-get update
+      - run: sudo apt-get install --no-install-recommends -y cppcheck
+      - run: echo "cloning ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+      - run: git clone --no-checkout -- ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} wd
+      - run: >
+          cd wd &&
+          git fetch -- origin ${{ github.event.pull_request.head.sha }} &&
+          git checkout FETCH_HEAD
+      - run: cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -B build -S wd/libute
+      - run: cmake --build build
+      - run: python3 -m pip install --user codechecker
+      - run: >
+          CodeChecker analyze --analyzers clangsa cppcheck --enable=sensitive
+          build/compile_commands.json --output=reports
+      - run: CodeChecker parse reports
+      - run: >
+          cd wd && git ls-files -z -- '**/*.c' '**/*.cc' '**/*.h' |
+          xargs -0 -- clang-format-22 --dry-run --style=file --Werror --
+
+  cmake_analysis:
+    name: CMake analysis
+    runs-on: ubuntu-26.04
+    steps:
+      - run: uname -rms
+      - run: python3 --version
+      - run: python3 -m pip install --user cmakelang
+      - run: echo "cloning ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+      - run: git clone --no-checkout -- ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} wd
+      - run: >
+          cd wd &&
+          git fetch -- origin ${{ github.event.pull_request.head.sha }} &&
+          git checkout FETCH_HEAD
+      - run: >
+          cd wd &&
+          git ls-files -z -- ':(glob)**/CMakeLists.txt' ':(glob)**/*.cmake' |
+          xargs -0 -- python3 -m cmakelang.lint
+
+  python_analysis:
+    name: Python analysis
+    runs-on: ubuntu-26.04
+    steps:
+      - run: uname -rms
+      - run: python3 --version
+      - run: python3 -m pip install --user isort
+      - run: echo "cloning ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+      - run: git clone --no-checkout -- ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} wd
+      - run: >
+          cd wd &&
+          git fetch -- origin ${{ github.event.pull_request.head.sha }} &&
+          git checkout FETCH_HEAD
+      - run: >
+          cd wd &&
+          git ls-files -z -- ':(glob)**/*.py' |
+          xargs -0 -- python3 -m isort --profile=black --

@@ -113,7 +113,7 @@ void dword_atomic_store(atomic_dword_t *dst, dword_t src);
 ///   return result;
 ///
 /// @param dst Address to swap with
-/// @param expected [in,out] Expected old value; actual old value on return
+/// @param[in,out] expected Expected old value; actual old value on return
 /// @param desired Value to try to write
 /// @return True if the swap succeeded
 bool dword_atomic_cas(atomic_dword_t *dst, dword_t *expected, dword_t desired);
@@ -188,7 +188,7 @@ void dword_atomic_store_lo(atomic_dword_t *dst, uintptr_t src);
 ///   return result;
 ///
 /// @param dst Address to swap with
-/// @param expected [in,out] Expected old value; actual old value on return
+/// @param[in,out] expected Expected old value; actual old value on return
 /// @param desired Value to try to write
 /// @return True if the swap succeeded
 bool dword_atomic_cas_lo(atomic_dword_t *dst, uintptr_t *expected,
@@ -266,7 +266,7 @@ void dword_atomic_store_hi(atomic_dword_t *dst, uintptr_t src);
 ///   return result;
 ///
 /// @param dst Address to swap with
-/// @param expected [in,out] Expected old value; actual old value on return
+/// @param[in,out] expected Expected old value; actual old value on return
 /// @param desired Value to try to write
 /// @return True if the swap succeeded
 bool dword_atomic_cas_hi(atomic_dword_t *dst, uintptr_t *expected,

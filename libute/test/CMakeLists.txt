@@ -29,6 +29,7 @@ add_executable(test
   src/test-int128-xchg.c
   src/test-int128-xchg-mt.c
   src/test-is-integral.c
+  src/test-path-exe.c
   src/test-path-readlink.c
   src/test-path-readlink-all.c
   src/test-print-int128-max.c
@@ -74,6 +75,7 @@ target_link_libraries(test PRIVATE ${CMAKE_THREAD_LIBS_INIT})
 
 add_custom_target(check
   COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test
+  COMMENT "Running libute test suite"
 )
 
 add_dependencies(check test)

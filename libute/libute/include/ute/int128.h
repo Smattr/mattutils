@@ -78,7 +78,7 @@ void int128_atomic_store(int128_t *dst, int128_t src);
 ///   return result;
 ///
 /// @param dst Address to swap with
-/// @param expected [in,out] Expected old value; actual old value on return
+/// @param[in,out] expected Expected old value; actual old value on return
 /// @param desired Value to try to write
 /// @return True if the swap succeeded
 bool int128_atomic_cas(int128_t *dst, int128_t *expected, int128_t desired);
@@ -152,7 +152,7 @@ void uint128_atomic_store(uint128_t *dst, uint128_t src);
 ///   return result;
 ///
 /// @param dst Address to swap with
-/// @param expected [in,out] Expected old value; actual old value on return
+/// @param[in,out] expected Expected old value; actual old value on return
 /// @param desired Value to try to write
 /// @return True if the swap succeeded
 bool uint128_atomic_cas(uint128_t *dst, uint128_t *expected, uint128_t desired);

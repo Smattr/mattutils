@@ -11,12 +11,23 @@
 extern "C" {
 #endif
 
+/// get an absolute path to the containing executable
+///
+/// The command by which the current program was run is available in `argv[0]`
+/// but there are various reasons why this may be insufficient, inaccurate, or
+/// unavailable. This function gives you a platform abstraction for obtaining a
+/// full path to yourself.
+///
+/// @param[out] exe Path to our own executable on success
+/// @return 0 on success or an errno value on failure
+int path_exe(char **exe);
+
 /// get the path to the current working directory
 ///
 /// This function behaves similarly to `getcwd` and has many of the same
 /// caveats. The value returned in `wd` should eventually be passed to `free`.
 ///
-/// @param wd [out] Current working directory on success
+/// @param[out] wd Current working directory on success
 /// @return 0 on success or an errno on failure
 int path_getcwd(char **wd);
 
@@ -33,7 +44,7 @@ bool path_is_relative(const char *path);
 /// size.
 ///
 /// @param path Path to resolve
-/// @param resolved [out] Resolved path on success
+/// @param[out] resolved Resolved path on success
 /// @return 0 on success or an errno value on failure
 int path_readlink(const char *path, char **resolved);
 
@@ -44,7 +55,7 @@ int path_readlink(const char *path, char **resolved);
 /// result in an infinite loop.
 ///
 /// @param path Path to resolve
-/// @param resolved [out] Resolved path on success
+/// @param[out] resolved Resolved path on success
 /// @return 0 on success or an errno value on failure
 int path_readlink_all(const char *path, char **resolved);
 
